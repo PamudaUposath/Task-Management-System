@@ -21,7 +21,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
 
     /**
      * The attributes that should be hidden for serialization.
@@ -45,4 +47,19 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function tasks()
+    {
+        return $this->hasMany(\App\Models\Task::class);
+    }
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    
+    public function isUser(): bool
+    {
+        return $this->role === 'user';
+    }
+    
+
 }
